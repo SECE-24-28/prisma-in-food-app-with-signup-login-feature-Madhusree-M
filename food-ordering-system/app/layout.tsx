@@ -1,6 +1,4 @@
-import Filter from "./components/Filter";
-import SearchFoodItem from "./components/Search";
-import Sort from "./components/Sort";
+import './globals.css'
 
 export default function RootLayout({
   children,
@@ -10,9 +8,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SearchFoodItem/>
-        <Filter/>
-        <Sort/>
+        <div className='bg-blue-200 mb-5 flex justify-center'>
+          <img src='/logo.png' width={80} height={70} className='p-3 rounded-full'></img>
+          <p className="font-bold text-blue-800 text-3xl p-5 text-center">A2Z Food Services</p> 
+        </div>
         {children}
       </body>
     </html>

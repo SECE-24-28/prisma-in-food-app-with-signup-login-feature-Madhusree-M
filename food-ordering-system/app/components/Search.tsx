@@ -1,37 +1,36 @@
-// input: text
-
 'use client'
 
 import { useState } from "react"
-import { food_items } from "./Food_Items";
 
-function SearchFoodItem()
-{
-    const [searchItem , setSearchItem] = useState('');
-    const [input, setInput] = useState("");
-
-    const filtered_items = searchItem=="" ? [] :food_items.filter((item) => {
-        return item.name.toLowerCase().includes(searchItem.toLowerCase());
+function SearchFoodItem({search, setSearch} : {
+    search : string;
+    setSearch : React.Dispatch<React.SetStateAction<string>>;
     })
 
-    function handleClick(e:any)
     {
-        setSearchItem(input);
+    const [input, setInput] = useState(search);
+
+    function handleClick()
+    {
+        setSearch(input);
     }
 
-    return (
-        <>
-        <h1>Search :</h1>
-        <label></label>
-        <input type="text" id='search-item' 
-        value={input} 
-        onChange={(e) => setInput(e.target.value)} 
-        />
 
-        <button onClick={handleClick}>Search</button>
+    return (
+        <div className="flex justify-end">
+        <label></label>
+
+        <div>
+            <input type="text" id='search-item' 
+            placeholder="Search food here.."
+            value={input} 
+            onChange={(e) => setInput(e.target.value)}
+            className="border rounded-md m-5 h-8"
+            />
+            <button onClick={handleClick} className="border px-5 py-1 rounded-md">Search</button>
+        </div>
     
-        <h1>Filtered Food Items :</h1>
-        {
+        {/* {
             filtered_items.map((item, idx) => {
                 return(
                     <div key={idx}>
@@ -40,8 +39,8 @@ function SearchFoodItem()
                     </div>
                 )
             })
-        }
-        </>
+        } */}
+        </div>
     )
 }
 

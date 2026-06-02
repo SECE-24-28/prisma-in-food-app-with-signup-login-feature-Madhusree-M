@@ -2,49 +2,28 @@
 
 import { useState } from "react"
 import { food_items } from "./Food_Items";
+import FoodList from "./FoodList";
 
-export default function Filter()
+export default function Filter({category, setCategory} : {
+    category : string,
+    setCategory : React.Dispatch<React.SetStateAction<string>>;
+})
 {
-    const [category, setCategory] = useState("All");
-
-    let filtered_cat = [...food_items];
-
-    if(category==='Veg')
-    {
-        filtered_cat = filtered_cat.filter((item) => {
-            return item.category === 'Veg'
-        })
-    }
-
-    if(category==='Non-Veg')
-    {
-        filtered_cat = filtered_cat.filter((item) => {
-            return item.category === 'Non-Veg'
-        })
-    }
+    // const [category, setCategory] = useState("All");
     return(
         <>
-        <h2>Filtered using Dropdown : </h2>
         <select 
         value={category}
         onChange={(e) => setCategory(e.target.value)}
+        className="border rounded-md m-3"
         >
-            <option value="All">All</option>
+            <option value="All">Filter by Categories</option>
             <option value="Veg">Veg</option>
             <option value="Non-Veg">Non-Veg</option>
         </select>
 
         <br /><br />
 
-        {
-            filtered_cat.map((item) => (
-                <div key={item.id}>
-                    <h3>{item.name}</h3>
-                    <h4>{item.price}</h4>
-                    <h4>{item.category}</h4>
-                </div>
-            ))
-        }
         </>
     )
 }
