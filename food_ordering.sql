@@ -121,3 +121,77 @@ SELECT * FROM orders;
 SELECT * FROM menu_items;
 SELECT * FROM order_items;
 SELECT * FROM payments;
+
+
+INSERT INTO menu_items
+(item_name, price, restaurant_id, category)
+VALUES
+('Masala Dosa', 100, 1, 'Veg'),
+('Poori Masala', 90, 1, 'Veg'),
+('Veg Fried Rice', 140, 1, 'Veg'),
+('Paneer Butter Masala', 220, 1, 'Veg'),
+('Chicken Fried Rice', 190, 2, 'Non-Veg'),
+('Mutton Biryani', 280, 2, 'Non-Veg'),
+('Chicken 65', 170, 2, 'Non-Veg'),
+('Grilled Chicken', 250, 3, 'Non-Veg'),
+('Veg Noodles', 130, 3, 'Veg'),
+('Fish Fry', 230, 3, 'Non-Veg');
+
+
+INSERT INTO restaurants
+(restaurant_name, location, opening_hours, closing_hours)
+VALUES
+('Annapoorna', 'Coimbatore', '07:00:00', '22:00:00'),
+('Sree Anandhas', 'Coimbatore', '08:00:00', '22:30:00'),
+('KFC', 'Chennai', '10:00:00', '23:00:00'),
+('Dominos Pizza', 'Salem', '11:00:00', '23:30:00'),
+('Burger King', 'Erode', '10:00:00', '23:00:00'),
+('Hotel Aryaas', 'Tiruppur', '07:00:00', '22:00:00'),
+('Barbeque Nation', 'Coimbatore', '12:00:00', '23:00:00'),
+('SS Hyderabad Biryani', 'Chennai', '11:00:00', '23:30:00');
+
+
+INSERT INTO menu_items
+(item_name, price, restaurant_id, category)
+VALUES
+-- Annapoorna (4)
+('Pongal', 80, 4, 'Veg'),
+('Medu Vada', 30, 4, 'Veg'),
+('South Indian Meals', 180, 4, 'Veg'),
+
+-- Sree Anandhas (5)
+('Ghee Roast Dosa', 120, 5, 'Veg'),
+('Mini Tiffin', 150, 5, 'Veg'),
+('Chappathi Kurma', 100, 5, 'Veg'),
+
+-- KFC (6)
+('Zinger Burger', 199, 6, 'Non-Veg'),
+('Chicken Bucket', 499, 6, 'Non-Veg'),
+('French Fries', 99, 6, 'Veg'),
+
+-- Dominos Pizza (7)
+('Margherita Pizza', 249, 7, 'Veg'),
+('Farmhouse Pizza', 399, 7, 'Veg'),
+('Chicken Dominator Pizza', 549, 7, 'Non-Veg'),
+
+-- Burger King (8)
+('Whopper Burger', 229, 8, 'Non-Veg'),
+('Veg Whopper', 199, 8, 'Veg'),
+('Peri Peri Fries', 119, 8, 'Veg'),
+
+-- Hotel Aryaas (9)
+('Veg Meals', 160, 9, 'Veg'),
+('Parotta Kurma', 110, 9, 'Veg'),
+('Mushroom Fried Rice', 170, 9, 'Veg'),
+
+-- Barbeque Nation (10)
+('BBQ Chicken', 350, 10, 'Non-Veg'),
+('Grilled Fish', 420, 10, 'Non-Veg'),
+('Paneer Tikka', 280, 10, 'Veg'),
+
+-- SS Hyderabad Biryani (11)
+('Chicken Dum Biryani', 260, 11, 'Non-Veg'),
+('Mutton Dum Biryani', 340, 11, 'Non-Veg'),
+('Egg Biryani', 190, 11, 'Non-Veg');
+
+
