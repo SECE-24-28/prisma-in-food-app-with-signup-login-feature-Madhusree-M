@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import CartMenu from "./CartMenu";
 
 // Old pg pool import:
 // import pool from "@/app/lib/db";
@@ -23,6 +24,9 @@ export default async function RestaurantPage({params} : {
         where: {
             restaurant_id: Number(id),
         },
+        include: {
+            menu_items: true,
+        },
     });
 
     if (!restaurant) {
@@ -38,6 +42,10 @@ export default async function RestaurantPage({params} : {
             <p>Location: {restaurant.location}</p>
             <p>Opening: {restaurant.opening_hours.toLocaleTimeString()}</p>
             <p>Closing: {restaurant.closing_hours.toLocaleTimeString()}</p>
+
+            <h2 className="text-2xl font-bold mt-8 mb-4">Menu Items</h2>
+
+            <CartMenu menuItems={restaurant.menu_items} />
         </div>
     );
 }
