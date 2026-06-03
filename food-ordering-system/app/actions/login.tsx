@@ -20,11 +20,12 @@ export default async function login(formData: FormData)
     // store userId in cookies
     if(user.rows.length !== 0)
     {
-        const  userId = user.rows[0].id;
+        const  userId = user.rows[0];
         const cookieStore = await cookies();
-        cookieStore.set("user", userId.toString());
+        cookieStore.set("user", userId.id.toString());
+        cookieStore.set("email",userId.email )
         
-        console.log(cookieStore);
+        // console.log(cookieStore);
         
         redirect('/')
         // const userId = user.id

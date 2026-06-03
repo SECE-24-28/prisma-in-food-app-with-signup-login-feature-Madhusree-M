@@ -1,26 +1,16 @@
-'use client';
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { cookies } from "next/headers";
+import LogoutButton from "./LogoutButton";
 
-export default function Navbar() {
-    const router = useRouter();
-    const [user, setUser] = useState<any>(null);
+export default async function Navbar() {
 
-    useEffect(() => {
-        const currentUser = localStorage.getItem("currentUser");
+    const cookieStore = await cookies();
 
-        if (currentUser) {
-            setUser(JSON.parse(currentUser));
-        }
-    }, []);
+    const userId = cookieStore.get("user")?.value;
+    const email = cookieStore.get("email")?.value;
+    // console.log("userId---------",cookieStore);
 
-    const logout = () => {
-        localStorage.removeItem("currentUser");
-        setUser(null);
-        router.push("/login");
-    };
+
 
     return (
         <nav className="flex items-center justify-between px-6 py-3 border-b shadow-sm bg-blue-200">
@@ -54,18 +44,13 @@ export default function Navbar() {
 
             {/* RIGHT - Auth / Actions */}
             <div className="flex items-center gap-3">
-                {user ? (
+                {userId ? (
                     <>
                         <span className="text-sm text-gray-600">
-                            {user.email}
+                            {email}
                         </span>
 
-                        <button
-                            onClick={logout}
-                            className="border px-3 py-1 rounded-md hover:bg-red-100"
-                        >
-                            Logout
-                        </button>
+                        <LogoutButton/>
                     </>
                 ) : (
                     <>
