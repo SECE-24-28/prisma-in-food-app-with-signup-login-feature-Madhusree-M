@@ -1,26 +1,41 @@
 'use server'
 import { cookies } from "next/headers";
-import pool from "../lib/db";
 import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+
+// Old pg pool import:
+// import pool from "../lib/db";
 
 
 export default async function login(formData: FormData)
 {
-    const email = formData.get("email");
-    const password = formData.get("password");
+    const email = String(formData.get("email") ?? "");
+    const password = String(formData.get("password") ?? "");
 
-    const user = await pool.query(
-        `
-        SELECT * from users where email = '${email}' and password = '${password}';
-        `
-    );
+    // Old SQL query:
+    // const user = await pool.query(
+    //     `
+    //     SELECT * from users where email = '${email}' and password = '${password}';
+    //     `
+    // );
+    //
+    // console.log("user : ",user.rows)
 
-    console.log("user : ",user.rows)
+    const user = await prisma.users.findFirst({
+        where: {
+            email,
+            password,
+        },
+    });
+
+    console.log("user : ", user)
 
     // store userId in cookies
-    if(user.rows.length !== 0)
+    if(user)
     {
-        const  userId = user.rows[0];
+        // Old pg row access:
+        // const  userId = user.rows[0];
+        const userId = user;
         const cookieStore = await cookies();
         cookieStore.set("user", userId.id.toString());
         cookieStore.set("email",userId.email )

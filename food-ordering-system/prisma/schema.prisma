@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model customers {
+  customer_id   Int        @id @default(autoincrement())
+  customer_name String     @db.VarChar(20)
+  phone         String     @db.VarChar(20)
+  address       String     @db.VarChar(30)
+  orders        orders[]
+  payments      payments[]
+}
+
+model delivery_partners {
+  delivery_partner_id Int      @id @default(autoincrement())
+  partner_name        String   @db.VarChar(20)
+  phone               String   @db.VarChar(20)
+  vehicle             String   @db.VarChar(20)
+  orders              orders[]
+}
+
+model menu_items {
+  item_id       Int           @id @default(autoincrement())
+  item_name     String?       @db.VarChar(30)
+  price         Int
+  restaurant_id Int
+  category      String?       @db.VarChar(20)
+  restaurants   restaurants   @relation(fields: [restaurant_id], references: [restaurant_id], onDelete: NoAction, onUpdate: NoAction)
+  order_items   order_items[]
+}
+
+model order_items {
+  order_id      Int
+  item_id       Int
+  restaurant_id Int
+  quantity      Int
+  menu_items    menu_items  @relation(fields: [item_id], references: [item_id], onDelete: NoAction, onUpdate: NoAction)
+  orders        orders      @relation(fields: [order_id], references: [order_id], onDelete: NoAction, onUpdate: NoAction)
+  restaurants   restaurants @relation(fields: [restaurant_id], references: [restaurant_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([order_id, item_id])
+}
+
+model orders {
+  order_id          Int               @id @default(autoincrement())
+  customer_id       Int
+  restaurant_id     Int
+  partner_id        Int
+  total_price       Int
+  status            String?           @db.VarChar(20)
+  order_items       order_items[]
+  customers         customers         @relation(fields: [customer_id], references: [customer_id], onDelete: NoAction, onUpdate: NoAction)
+  delivery_partners delivery_partners @relation(fields: [partner_id], references: [delivery_partner_id], onDelete: NoAction, onUpdate: NoAction)
+  restaurants       restaurants       @relation(fields: [restaurant_id], references: [restaurant_id], onDelete: NoAction, onUpdate: NoAction)
+  payments          payments[]
+}
+
+model payments {
+  payment_id   Int       @id @default(autoincrement())
+  customer_id  Int
+  order_id     Int
+  payment_mode String    @db.VarChar(20)
+  amount       Int
+  cur_date     DateTime? @default(now()) @db.Timestamp(6)
+  customers    customers @relation(fields: [customer_id], references: [customer_id], onDelete: NoAction, onUpdate: NoAction)
+  orders       orders    @relation(fields: [order_id], references: [order_id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model restaurants {
+  restaurant_id   Int           @id @default(autoincrement())
+  restaurant_name String        @db.VarChar(20)
+  location        String        @db.VarChar(20)
+  opening_hours   DateTime      @db.Time(6)
+  closing_hours   DateTime      @db.Time(6)
+  menu_items      menu_items[]
+  order_items     order_items[]
+  orders          orders[]
+}
+
+model users {
+  id       Int    @id @default(autoincrement())
+  username String @db.VarChar(20)
+  email    String @unique @db.VarChar(20)
+  password String @db.VarChar(20)
+}

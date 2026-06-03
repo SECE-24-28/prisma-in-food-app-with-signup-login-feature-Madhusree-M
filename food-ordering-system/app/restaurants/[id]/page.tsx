@@ -1,19 +1,29 @@
-import pool from "@/app/lib/db";
+import { prisma } from "@/lib/prisma";
+
+// Old pg pool import:
+// import pool from "@/app/lib/db";
 
 export default async function RestaurantPage({params} : {
-    params : {id : number}
+    params : Promise<{id : string}>
 }) {
     const { id } = await params;
 
-    const result = await pool.query(
-        `
-        SELECT *
-        FROM restaurants
-        WHERE restaurant_id = ${id}
-        `
-    );
+    // Old SQL query:
+    // const result = await pool.query(
+    //     `
+    //     SELECT *
+    //     FROM restaurants
+    //     WHERE restaurant_id = ${id}
+    //     `
+    // );
+    //
+    // const restaurant = result.rows[0];
 
-    const restaurant = result.rows[0];
+    const restaurant = await prisma.restaurants.findUnique({
+        where: {
+            restaurant_id: Number(id),
+        },
+    });
 
     if (!restaurant) {
         return <h1>Restaurant Not Found</h1>;
@@ -26,8 +36,8 @@ export default async function RestaurantPage({params} : {
             </h1>
 
             <p>Location: {restaurant.location}</p>
-            <p>Opening: {restaurant.opening_hours}</p>
-            <p>Closing: {restaurant.closing_hours}</p>
+            <p>Opening: {restaurant.opening_hours.toLocaleTimeString()}</p>
+            <p>Closing: {restaurant.closing_hours.toLocaleTimeString()}</p>
         </div>
     );
 }
